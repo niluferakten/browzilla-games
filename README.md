@@ -21,6 +21,6 @@ CNAME        custom domain for GitHub Pages
 ## Düzenlenecek yer tutucular
 
 - Oyun kartları (`#games`): Project Mossling, Night Bakery, "Something cozy…" — hepsi dummy.
-- `hello@browzillagames.com`: alan adı firmandan e-posta yönlendirmesi kur (ya da Zoho/Google Workspace).
+- İletişim e-postası: `hello@browzillagames.com` (aktif).
 - LinkedIn linki: sayfa açılınca gerçek URL ile değiştir. Steam/Discord linkleri şimdilik "soon".
 - İstersen "…and the human behind it" kartına adını ekle.
