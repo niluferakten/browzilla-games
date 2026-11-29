@@ -7,10 +7,9 @@
   <meta name="description" content="Browzilla Games is a tiny, cozy indie game studio. Small worlds, warm hearts, and one very expressive eyebrow.">
   <meta name="theme-color" content="#D4B6FC">
 
-  <!-- Social share (LinkedIn, Steam, Discord, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Browzilla Games">
-  <meta property="og:title" content="Browzilla Games — tiny studio, cozy games">
+  <meta property="og:title" content="Browzilla Games: tiny studio, cozy games">
   <meta property="og:description" content="Small worlds, warm hearts, and one very expressive eyebrow.">
   <meta property="og:url" content="https://browzillagames.com/">
   <meta property="og:image" content="https://browzillagames.com/assets/og-image.jpg">
@@ -21,142 +20,240 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header class="nav">
-    <a class="nav__brand" href="#top" aria-label="Browzilla Games home">
-      <img src="assets/logo-512.webp" alt="" width="40" height="40">
-      <span>Browzilla Games</span>
+  <!-- ============ HUD ============ -->
+  <header class="hud" aria-label="Game HUD">
+    <a class="hud__brand" href="#top" aria-label="Browzilla Games, back to title screen">
+      <img src="assets/logo-512.webp" alt="" width="36" height="36">
     </a>
-    <nav class="nav__links" aria-label="Main">
-      <a href="#story" data-i18n="nav.story">Story</a>
-      <a href="#games" data-i18n="nav.games">Games</a>
-      <a href="#contact" data-i18n="nav.contact">Say hi</a>
-    </nav>
-    <button class="lang" type="button" id="langToggle" aria-label="Türkçe'ye geç">TR</button>
+    <div class="hud__level">
+      <span class="pix">LV</span>
+      <span class="pix" id="hudLevel">1</span>
+      <span class="hud__levelname" id="hudLevelName" data-i18n="lv.1">Title screen</span>
+    </div>
+    <div class="hud__xp" aria-hidden="true">
+      <span class="pix">XP</span>
+      <div class="bar"><div class="bar__fill" id="xpFill"></div></div>
+    </div>
+    <div class="hud__stats">
+      <span class="hud__stat" title="Stars"><span aria-hidden="true">★</span> <span class="pix" id="starCount">0/5</span></span>
+      <span class="hud__stat" title="Achievements"><span aria-hidden="true">🏆</span> <span class="pix" id="achCount">0</span></span>
+    </div>
+    <button class="hud__btn" type="button" id="soundToggle" aria-pressed="true" aria-label="Sound on">🔊</button>
+    <button class="hud__btn hud__btn--lang" type="button" id="langToggle" aria-label="Türkçe'ye geç">TR</button>
   </header>
 
   <main id="top">
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__logo">
+    <!-- ============ TITLE SCREEN ============ -->
+    <section class="title-screen" data-level="1">
+      <div class="clouds" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <button class="hero-face" type="button" id="heroFace" aria-label="Poke Browzilla">
         <img src="assets/logo.webp" alt="Browzilla, a round smiling face with brown hair and one big eyebrow" width="320" height="320">
-        <span class="sparkle sparkle--1" aria-hidden="true">✦</span>
-        <span class="sparkle sparkle--2" aria-hidden="true">✦</span>
-        <span class="sparkle sparkle--3" aria-hidden="true">✧</span>
-      </div>
-      <p class="eyebrow-tag" data-i18n="hero.tag">a tiny indie studio</p>
+        <span class="speech" id="heroSpeech" aria-live="polite"></span>
+      </button>
+
+      <p class="title-screen__studio pix">BROWZILLA GAMES</p>
       <h1 data-i18n="hero.title">Small worlds.<br>Warm hearts.<br>One big eyebrow.</h1>
-      <p class="hero__lead" data-i18n="hero.lead">Browzilla Games makes cozy, thoughtful games for people who grew up with a controller in their hands and still believe a good game can feel like a hug.</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#games" data-i18n="hero.cta1">Peek at the games</a>
-        <a class="btn btn--ghost" href="#story" data-i18n="hero.cta2">Meet Browzilla</a>
-      </div>
+      <p class="title-screen__lead" data-i18n="hero.lead">A tiny indie studio making cozy games for people who grew up holding a controller. And still think a good game can feel like a hug.</p>
+
+      <button class="press-start" type="button" id="pressStart">
+        <span class="pix">PRESS START</span>
+      </button>
+      <p class="title-screen__hint" data-i18n="hero.hint">or press Enter</p>
+
+      <button class="star" type="button" data-star="1" style="top:18%;left:8%" aria-label="Hidden star">★</button>
     </section>
 
-    <!-- STORY / WHO -->
-    <section class="section" id="story">
-      <div class="card story">
-        <h2 data-i18n="story.title">Who is Browzilla?</h2>
-        <p data-i18n="story.p1">Browzilla is a small, round, very curious creature with one big eyebrow. It doesn't stomp on cities. It sits quietly next to you while you play, and watches.</p>
-        <p data-i18n="story.p2">When something is fun, the eyebrow relaxes. When something is confusing, clunky, or just a bit boring… <strong>the eyebrow goes up.</strong> 🤨</p>
-        <p data-i18n="story.p3">Every idea in this studio has to pass <strong>The Eyebrow Test</strong>. If Browzilla raises it, we go back to the drawing board. That's the whole secret.</p>
-      </div>
+    <!-- ============ LEVEL 2: STORY (dialogue) ============ -->
+    <section class="level" id="story" data-level="2">
+      <header class="level__head">
+        <span class="level__tag pix">LEVEL 2</span>
+        <h2 data-i18n="story.title">Meet Browzilla</h2>
+      </header>
 
-      <div class="card human">
-        <h2 data-i18n="human.title">…and the human behind it</h2>
-        <p data-i18n="human.p1">Hi! I'm a solo indie developer and a professional game, gamification and UX designer. I've been playing on PC and consoles for as long as I can remember — game design is how I think.</p>
-        <p data-i18n="human.p2">I design the worlds, the systems, the feel and every little interaction. For code and 3D assets, I work with AI tools as my crew — so a one-person studio can build games that feel crafted, not churned out.</p>
-        <ul class="chips" aria-label="Skills">
-          <li data-i18n="chip.1">Game design</li>
-          <li data-i18n="chip.2">Gamification</li>
-          <li data-i18n="chip.3">UX design</li>
-          <li data-i18n="chip.4">Lifelong gamer</li>
-          <li data-i18n="chip.5">AI-assisted dev</li>
-        </ul>
+      <div class="dialogue" id="dialogue">
+        <div class="dialogue__portrait"><img src="assets/logo-512.webp" alt="" width="120" height="120" id="dlgPortrait"></div>
+        <div class="dialogue__box">
+          <span class="dialogue__name pix">BROWZILLA</span>
+          <p class="dialogue__text" id="dlgText" aria-live="polite"></p>
+          <div class="dialogue__foot">
+            <span class="dialogue__dots" id="dlgDots" aria-hidden="true"></span>
+            <button class="dialogue__next" type="button" id="dlgNext">Next ▼</button>
+          </div>
+        </div>
       </div>
+      <!-- Full story for screen readers & search engines -->
+      <ol class="sr-only" id="dlgTranscript"></ol>
+
+      <button class="star" type="button" data-star="2" style="bottom:6%;right:4%" aria-label="Hidden star">★</button>
     </section>
 
-    <!-- WHAT WE DO -->
-    <section class="section section--center" id="what">
-      <h2 data-i18n="what.title">What we make</h2>
-      <div class="pillars">
-        <article class="pillar">
-          <div class="pillar__icon" aria-hidden="true">☕</div>
+    <!-- ============ LEVEL 3: CHARACTER SHEET ============ -->
+    <section class="level" id="player" data-level="3">
+      <header class="level__head">
+        <span class="level__tag pix">LEVEL 3</span>
+        <h2 data-i18n="human.title">Player 1: the human</h2>
+      </header>
+
+      <div class="sheet">
+        <div class="sheet__id">
+          <div class="sheet__avatar" aria-hidden="true">🎮</div>
+          <dl class="sheet__meta">
+            <div><dt data-i18n="sheet.name">Name</dt><dd>Nilüfer</dd></div>
+            <div><dt data-i18n="sheet.class">Class</dt><dd data-i18n="sheet.classv">Game &amp; UX Designer</dd></div>
+            <div><dt data-i18n="sheet.level">Level</dt><dd data-i18n="sheet.levelv">7+ years in UX</dd></div>
+            <div><dt data-i18n="sheet.party">Party</dt><dd data-i18n="sheet.partyv">Me + AI sidekick</dd></div>
+          </dl>
+        </div>
+
+        <div class="sheet__bio">
+          <p data-i18n="human.p1">Hi, I'm Nilüfer. I've been playing on PC and consoles since I could hold a controller. Game design is how my brain works.</p>
+          <p data-i18n="human.p2">I started in graphic design, moved into UX research, and now I do both. I've worked on in-app game areas, an AI coach for esports players, banking apps and cars.</p>
+          <p data-i18n="human.p3">At Browzilla, I design the worlds, the systems and every tiny interaction. AI is my party member for code and 3D. I bring the taste. It brings the extra hands.</p>
+        </div>
+
+        <div class="sheet__stats">
+          <h3 class="pix">STATS</h3>
+          <ul class="stats">
+            <li><span data-i18n="stat.1">Game design</span><div class="stat"><i style="--v:96%"></i></div></li>
+            <li><span data-i18n="stat.2">Gamification</span><div class="stat"><i style="--v:96%"></i></div></li>
+            <li><span data-i18n="stat.3">UX &amp; playtesting</span><div class="stat"><i style="--v:92%"></i></div></li>
+            <li><span data-i18n="stat.4">Cozy vibes</span><div class="stat stat--max"><i style="--v:100%"></i></div></li>
+            <li><span data-i18n="stat.5">Coding</span><span class="stat__ai" data-i18n="stat.ai">🤖 AI party member</span></li>
+            <li><span data-i18n="stat.6">3D art</span><span class="stat__ai" data-i18n="stat.ai">🤖 AI party member</span></li>
+          </ul>
+          <h3 class="pix">PERKS</h3>
+          <ul class="perks">
+            <li data-i18n="perk.1">🧪 60+ playtest rounds</li>
+            <li data-i18n="perk.2">🕹️ Lifelong gamer</li>
+            <li data-i18n="perk.3">🏠 Solo studio</li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="star" type="button" data-star="3" style="top:8%;right:10%" aria-label="Hidden star">★</button>
+    </section>
+
+    <!-- ============ LEVEL 4: HOUSE RULES ============ -->
+    <section class="level" id="rules" data-level="4">
+      <header class="level__head">
+        <span class="level__tag pix">LEVEL 4</span>
+        <h2 data-i18n="what.title">House rules</h2>
+      </header>
+      <div class="powerups">
+        <article class="powerup">
+          <div class="powerup__icon" aria-hidden="true">☕</div>
           <h3 data-i18n="what.1.t">Cozy first</h3>
-          <p data-i18n="what.1.d">Games you can sink into after a long day. Low stress, high charm.</p>
+          <p data-i18n="what.1.d">Games to sink into after a long day. Low stress, high charm.</p>
         </article>
-        <article class="pillar">
-          <div class="pillar__icon" aria-hidden="true">🧩</div>
-          <h3 data-i18n="what.2.t">Designed with care</h3>
-          <p data-i18n="what.2.d">Clear, kind UX. Systems that reward curiosity, never punish it.</p>
+        <article class="powerup">
+          <div class="powerup__icon" aria-hidden="true">🧭</div>
+          <h3 data-i18n="what.2.t">Kind UX</h3>
+          <p data-i18n="what.2.d">Clear menus. No guilt timers. Curiosity gets rewarded, never punished.</p>
         </article>
-        <article class="pillar">
-          <div class="pillar__icon" aria-hidden="true">🤨</div>
+        <article class="powerup">
+          <div class="powerup__icon" aria-hidden="true">🤨</div>
           <h3 data-i18n="what.3.t">Eyebrow-tested</h3>
           <p data-i18n="what.3.d">Every mechanic, menu and moment gets the Browzilla look before it ships.</p>
         </article>
       </div>
     </section>
 
-    <!-- GAMES (placeholders) -->
-    <section class="section section--center" id="games">
-      <h2 data-i18n="games.title">Games</h2>
-      <p class="muted" data-i18n="games.lead">Brewing in the cauldron. Names and details may change!</p>
-      <div class="games">
-        <article class="game">
-          <div class="game__art game__art--1" aria-hidden="true"><span>🍄</span></div>
-          <div class="game__body">
-            <span class="badge" data-i18n="badge.dev">In development</span>
+    <!-- ============ LEVEL 5: SELECT GAME ============ -->
+    <section class="level" id="games" data-level="5">
+      <header class="level__head">
+        <span class="level__tag pix">LEVEL 5</span>
+        <h2 data-i18n="games.title">Select a save file</h2>
+        <p class="muted" data-i18n="games.lead">Still in the oven. Names and details may change!</p>
+      </header>
+
+      <div class="slots">
+        <article class="slot">
+          <div class="slot__art slot__art--1" aria-hidden="true"><span>🍄</span></div>
+          <div class="slot__body">
+            <span class="slot__num pix">FILE 1</span>
             <h3>Project Mossling</h3>
-            <p data-i18n="game.1">A tiny forest spirit, a very big garden, and neighbours who need a little help.</p>
-            <span class="game__platform">Steam · PC</span>
+            <p data-i18n="game.1">A tiny forest spirit, a very big garden, and neighbors who need a little help.</p>
+            <div class="slot__progress" aria-label="Development progress 42%"><div class="bar"><div class="bar__fill" style="width:42%"></div></div><span class="pix">42%</span></div>
+            <div class="slot__foot"><span class="slot__platform">Steam · PC</span><span class="slot__soon" data-i18n="wishlist">Wishlist soon</span></div>
           </div>
         </article>
-        <article class="game">
-          <div class="game__art game__art--2" aria-hidden="true"><span>🌙</span></div>
-          <div class="game__body">
-            <span class="badge badge--soft" data-i18n="badge.proto">Prototype</span>
+        <article class="slot">
+          <div class="slot__art slot__art--2" aria-hidden="true"><span>🌙</span></div>
+          <div class="slot__body">
+            <span class="slot__num pix">FILE 2</span>
             <h3>Night Bakery</h3>
             <p data-i18n="game.2">Bake bread for the creatures who only come out after midnight.</p>
-            <span class="game__platform">Steam · PC</span>
+            <div class="slot__progress" aria-label="Development progress 15%"><div class="bar"><div class="bar__fill" style="width:15%"></div></div><span class="pix">15%</span></div>
+            <div class="slot__foot"><span class="slot__platform">Steam · PC</span><span class="slot__soon" data-i18n="proto">Prototype</span></div>
           </div>
         </article>
-        <article class="game">
-          <div class="game__art game__art--3" aria-hidden="true"><span>?</span></div>
-          <div class="game__body">
-            <span class="badge badge--soft" data-i18n="badge.secret">Top secret</span>
-            <h3 data-i18n="game.3.t">Something cozy…</h3>
+        <article class="slot slot--locked">
+          <div class="slot__art slot__art--3" aria-hidden="true"><span>🔒</span></div>
+          <div class="slot__body">
+            <span class="slot__num pix">FILE 3</span>
+            <h3>???</h3>
             <p data-i18n="game.3">Browzilla's eyebrow is still deciding. Shhh.</p>
-            <span class="game__platform" data-i18n="game.3.p">Coming someday</span>
+            <div class="slot__progress" aria-label="Locked"><div class="bar"><div class="bar__fill" style="width:3%"></div></div><span class="pix">??%</span></div>
+            <div class="slot__foot"><span class="slot__platform" data-i18n="locked">Locked</span><span class="slot__soon" data-i18n="someday">Someday</span></div>
           </div>
         </article>
       </div>
+
+      <button class="star" type="button" data-star="4" style="bottom:4%;left:3%" aria-label="Hidden star">★</button>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section section--center" id="contact">
-      <div class="card contact">
-        <h2 data-i18n="contact.title">Say hi!</h2>
-        <p data-i18n="contact.lead">Press, publishers, playtesters, fellow devs or just a friendly wave — Browzilla loves mail.</p>
-        <a class="btn btn--primary btn--big" href="mailto:hello@browzillagames.com">hello@browzillagames.com</a>
+    <!-- ============ LEVEL 6: SIDE QUEST (contact) ============ -->
+    <section class="level" id="contact" data-level="6">
+      <header class="level__head">
+        <span class="level__tag pix">LEVEL 6</span>
+        <h2 data-i18n="contact.title">Side quest: say hi</h2>
+      </header>
+
+      <div class="quest">
+        <span class="quest__label pix">! NEW QUEST</span>
+        <dl class="quest__list">
+          <div><dt data-i18n="q.obj">Objective</dt><dd data-i18n="q.objv">Send Browzilla an email. Press, publishers, playtesters, fellow devs or a friendly wave. All welcome.</dd></div>
+          <div><dt data-i18n="q.reward">Reward</dt><dd data-i18n="q.rewardv">A real reply + 50 friendship points</dd></div>
+        </dl>
+        <a class="btn btn--primary btn--big" href="mailto:hello@browzillagames.com" id="mailBtn">✉ hello@browzillagames.com</a>
         <ul class="socials">
           <li><a href="https://www.linkedin.com/company/browzilla-games" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="#" aria-disabled="true" class="is-soon">Steam <small data-i18n="soon">soon</small></a></li>
-          <li><a href="#" aria-disabled="true" class="is-soon">Discord <small data-i18n="soon">soon</small></a></li>
+          <li><a href="https://www.linkedin.com/in/niluferakten" target="_blank" rel="noopener" data-i18n="nilufer.li">Nilüfer on LinkedIn</a></li>
+          <li><span class="is-soon">Steam <small data-i18n="soon">soon</small></span></li>
+          <li><span class="is-soon">Discord <small data-i18n="soon">soon</small></span></li>
         </ul>
       </div>
+
+      <button class="star" type="button" data-star="5" style="top:12%;left:6%" aria-label="Hidden star">★</button>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <p>© <span id="year">2026</span> Browzilla Games · <span data-i18n="footer">made with tea, curiosity and one raised eyebrow</span></p>
+  <!-- ============ CREDITS ============ -->
+  <footer class="credits">
+    <p class="pix credits__thanks">THANKS FOR PLAYING ♥</p>
+    <ul class="credits__roll">
+      <li><span data-i18n="cr.design">Game &amp; UX design</span> <b>Nilüfer</b></li>
+      <li><span data-i18n="cr.eyebrow">Chief eyebrow officer</span> <b>Browzilla</b></li>
+      <li><span data-i18n="cr.side">Code &amp; 3D sidekick</span> <b>AI</b></li>
+    </ul>
+    <p class="credits__copy">© <span id="year">2026</span> Browzilla Games · Istanbul</p>
   </footer>
+
+  <!-- ============ COMPANION & TOASTS ============ -->
+  <button class="buddy" type="button" id="buddy" aria-label="Ask Browzilla for a hint">
+    <img src="assets/logo-512.webp" alt="" width="64" height="64">
+  </button>
+  <div class="buddy__bubble" id="buddyBubble" role="status" aria-live="polite" hidden></div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <script src="main.js"></script>
 </body>

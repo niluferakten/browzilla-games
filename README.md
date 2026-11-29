@@ -1,26 +1,32 @@
 # Browzilla Games — website
 
-Static placeholder site for **browzillagames.com**. No build step: plain HTML + CSS + a tiny JS EN/TR switch.
+Static, game-flavored studio site for **browzillagames.com**. No build step, no server:
+plain HTML + CSS + one JS file.
 
 ```
 index.html   page content (English text)
-main.js      Turkish translations + language toggle
+main.js      game layer (HUD, XP, stars, achievements, dialogue, Konami code) + Turkish text
 styles.css   colors taken from the logo (lavender / peach / brown)
 assets/      logo, favicon, social share image (og-image.jpg, 1200x630)
-CNAME        custom domain for GitHub Pages
 ```
 
-## Yayına alma (GitHub Pages, ücretsiz)
+## Canlıya alma: Cloudflare Pages (ücretsiz, sunucu gerekmez)
 
-1. GitHub → repo **Settings → Pages** → Source: *Deploy from a branch*, branch: `main`, folder: `/ (root)`.
-2. Alan adını aldığın firmanın DNS panelinde:
-   - `A` kayıtları (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` kaydı (`www`): `niluferakten.github.io`
-3. Settings → Pages → Custom domain: `browzillagames.com` → DNS oturunca **Enforce HTTPS** işaretle.
+Repo gizli olduğu için ücretsiz GitHub Pages çalışmaz. Cloudflare Pages gizli repoyla da çalışır
+ve her `git push` sonrası siteyi ~1 dakikada kendiliğinden günceller.
 
-## Düzenlenecek yer tutucular
+1. https://dash.cloudflare.com → ücretsiz hesap aç.
+2. **Workers & Pages → Create → Pages → Connect to Git** → GitHub'ı bağla → `browzilla-games` reposunu seç.
+3. Ayarlar: Production branch = `main` (ya da şimdilik `claude/intelligent-galileo-gijuem`),
+   Framework preset = **None**, Build command = *boş*, Build output directory = `/`.
+4. **Save and Deploy** → `browzilla-games.pages.dev` adresinde site açılır.
+5. **Custom domains → Set up a custom domain** → `browzillagames.com` (ve `www.browzillagames.com`).
+   Cloudflare sana DNS kayıtlarını / nameserver'ları gösterir; alan adını aldığın firmanın panelinde güncelle.
 
-- Oyun kartları (`#games`): Project Mossling, Night Bakery, "Something cozy…" — hepsi dummy.
-- İletişim e-postası: `hello@browzillagames.com` (aktif).
-- LinkedIn linki: sayfa açılınca gerçek URL ile değiştir. Steam/Discord linkleri şimdilik "soon".
-- İstersen "…and the human behind it" kartına adını ekle.
+### Güncelleme akışı
+Claude ile değişikliği konuş → Claude commit + push yapar → Cloudflare otomatik yayınlar.
+
+## Yer tutucular
+- Oyun kayıt dosyaları (`#games`): Project Mossling, Night Bakery, "???" — dummy.
+- LinkedIn şirket linki: sayfa açılınca gerçek URL ile değiştir. Steam/Discord: "soon".
+- Karakter kartındaki 🎮 avatar: istersen fotoğraf ya da illüstrasyonla değiştir.
