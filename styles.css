@@ -9,7 +9,7 @@
   --accent: #1593E8;
   --line: rgba(16, 42, 76, .055);
 
-  --fs-display: clamp(2.8rem, min(7.5vw, 9vh), 5.4rem);
+  --fs-display: clamp(2.6rem, min(7vw, 8vh), 5rem);
   --fs-label: .78rem;
 }
 
@@ -22,7 +22,7 @@ h1, h2, h3, p, figure, ul { margin: 0; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
 
-.page { max-width: 1160px; margin: 0 auto; padding: 16px 24px 20px; display: flex; flex-direction: column; min-height: 100vh; }
+.page { max-width: 1160px; margin: 0 auto; padding: 12px 24px 14px; display: flex; flex-direction: column; min-height: 100vh; }
 
 /* top */
 .top { display: flex; justify-content: space-between; align-items: center; }
@@ -32,17 +32,17 @@ button { font: inherit; color: inherit; }
 .tool:hover { border-color: var(--ink); }
 .tool[aria-pressed="false"] { color: var(--ink-3); }
 
-.main { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 2vh; }
+.main { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 0; }
 
 /* hero */
 .mark { position: relative; display: flex; flex-direction: column; align-items: center; }
-.logo { width: clamp(110px, 16.5vh, 200px); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; z-index: 1; }
+.logo { width: clamp(96px, 14vh, 180px); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; z-index: 1; }
 .logo img { width: 100%; height: auto; transition: transform .15s ease; animation: float 4s ease-in-out infinite; }
 .logo:hover img { transform: rotate(-3deg) scale(1.03); }
 .logo.boing img { animation: boing .45s cubic-bezier(.3,1.6,.5,1); }
 .logo.tilt img { animation: tilt .6s ease; }
 .logo.spin img { animation: spin .8s cubic-bezier(.4,1.4,.5,1); }
-.mark__shadow { width: 46%; height: 14px; margin-top: 6px; border-radius: 50%; background: rgba(16,42,76,.12); filter: blur(2px); animation: shadow 4s ease-in-out infinite; }
+.mark__shadow { width: 46%; height: 10px; margin-top: 4px; border-radius: 50%; background: rgba(16,42,76,.12); filter: blur(2px); animation: shadow 4s ease-in-out infinite; }
 .bubble {
   position: absolute; top: 0; left: calc(50% + clamp(60px, 9vh, 100px)); white-space: nowrap; z-index: 2;
   font: 700 .95rem/1.3 "Baloo 2"; background: #fff; border-radius: 14px 14px 14px 4px; padding: 6px 12px;
@@ -50,20 +50,20 @@ button { font: inherit; color: inherit; }
   opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .18s, transform .18s; pointer-events: none;
 }
 .bubble.show { opacity: 1; transform: none; }
-.motto { margin-top: 1.6vh; font: 800 var(--fs-label) "Nunito"; text-transform: uppercase; letter-spacing: .2em; color: var(--accent); }
+.motto { margin-top: 1.2vh; font: 800 var(--fs-label) "Nunito"; text-transform: uppercase; letter-spacing: .2em; color: var(--accent); }
 .headline { margin-top: 4px; font: 800 var(--fs-display)/.95 "Baloo 2"; letter-spacing: -.02em; }
 .lead { margin-top: 1.2vh; font-size: clamp(1.02rem, 1.5vw, 1.15rem); color: var(--ink-2); }
 
 /* games shelf */
 .games {
-  margin-top: 3.2vh; width: 100%; text-align: left;
-  border-radius: 28px; padding: 26px 28px 30px;
+  margin-top: 2.4vh; width: 100%; text-align: left;
+  border-radius: 28px; padding: 18px 24px 22px;
   background:
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px,
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px,
     linear-gradient(120deg, var(--sky) 0%, #D7EEFF 45%, var(--sky-2) 100%);
 }
-.games__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.games__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .games__title { font: 800 1.6rem/1 "Baloo 2"; }
 .games__sub { color: var(--ink-2); font-size: .95rem; }
 
@@ -71,16 +71,16 @@ button { font: inherit; color: inherit; }
 .shelf { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
 .game {
   min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
-  background: rgba(255,255,255,.72); border-radius: 22px; padding: 18px 16px 18px;
+  background: rgba(255,255,255,.72); border-radius: 22px; padding: 14px 14px 14px;
   box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 8px 24px rgba(16,42,76,.06);
   transition: transform .18s, box-shadow .18s;
 }
 .game:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(16,42,76,.12); }
-.game__icon { width: clamp(72px, 11vh, 104px); aspect-ratio: 1; height: auto; border-radius: 23%; box-shadow: 0 8px 18px rgba(20, 90, 160, .22); margin-bottom: 12px; }
+.game__icon { width: clamp(60px, 9vh, 92px); aspect-ratio: 1; height: auto; border-radius: 23%; box-shadow: 0 8px 18px rgba(20, 90, 160, .22); margin-bottom: 8px; }
 .game__name { font: 800 1.2rem/1.2 "Baloo 2"; }
 .game__body { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 100%; }
 .game__desc { margin-top: 2px; font-size: .9rem; line-height: 1.4; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.game__meta { margin: 6px 0 14px; font-size: .8rem; color: var(--ink-3); }
+.game__meta { margin: 4px 0 10px; font-size: .8rem; color: var(--ink-3); }
 
 .pill {
   margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -99,13 +99,13 @@ a.pill--live:hover { background: #1D4373; }
 }
 .game--empty:hover { transform: none; box-shadow: none; }
 .game__plus {
-  width: clamp(72px, 11vh, 104px); aspect-ratio: 1; display: grid; place-items: center; margin-bottom: 12px;
+  width: clamp(60px, 9vh, 92px); aspect-ratio: 1; display: grid; place-items: center; margin-bottom: 8px;
   font: 300 2.6rem/1 "Nunito"; color: var(--accent);
 }
 .game--empty .game__name, .game--empty .game__desc { color: var(--ink-2); }
 
 /* footer */
-.foot { margin-top: 2.6vh; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.foot { margin-top: 1.8vh; text-align: center; display: flex; flex-direction: column; gap: 10px; }
 .contact {
   align-self: center; display: flex; align-items: center; gap: 14px; text-align: left;
   background: #fff; border-radius: 999px; padding: 8px 8px 8px 8px;
