@@ -36,7 +36,7 @@ button { font: inherit; color: inherit; }
 
 /* hero */
 .mark { position: relative; display: flex; flex-direction: column; align-items: center; }
-.logo { width: clamp(120px, 19vh, 210px); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; z-index: 1; }
+.logo { width: clamp(110px, 16.5vh, 200px); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; z-index: 1; }
 .logo img { width: 100%; height: auto; transition: transform .15s ease; animation: float 4s ease-in-out infinite; }
 .logo:hover img { transform: rotate(-3deg) scale(1.03); }
 .logo.boing img { animation: boing .45s cubic-bezier(.3,1.6,.5,1); }
@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; }
 .games__sub { color: var(--ink-2); font-size: .95rem; }
 
 /* grid: adding a game just adds a card */
-.shelf { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+.shelf { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
 .game {
   min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
   background: rgba(255,255,255,.72); border-radius: 22px; padding: 18px 16px 18px;
@@ -92,10 +92,38 @@ button { font: inherit; color: inherit; }
 .pill--live .pill__dot { background: #8FE3FF; }
 a.pill--live:hover { background: #1D4373; }
 
+/* empty slot */
+.game--empty {
+  background: transparent; box-shadow: none; border: 2px dashed rgba(21, 147, 232, .45);
+  justify-content: center;
+}
+.game--empty:hover { transform: none; box-shadow: none; }
+.game__plus {
+  width: clamp(72px, 11vh, 104px); aspect-ratio: 1; display: grid; place-items: center; margin-bottom: 12px;
+  font: 300 2.6rem/1 "Nunito"; color: var(--accent);
+}
+.game--empty .game__name, .game--empty .game__desc { color: var(--ink-2); }
+
 /* footer */
-.foot { margin-top: 2.4vh; text-align: center; display: flex; flex-direction: column; gap: 2px; }
-.contact { font-size: .92rem; color: var(--ink-2); }
-.contact a { color: var(--ink); font-weight: 800; text-underline-offset: 3px; }
+.foot { margin-top: 2.6vh; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.contact {
+  align-self: center; display: flex; align-items: center; gap: 14px; text-align: left;
+  background: #fff; border-radius: 999px; padding: 8px 8px 8px 8px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 8px 24px rgba(16,42,76,.08);
+}
+.contact__icon {
+  width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sky), var(--sky-2)); color: var(--accent); font-size: 1.2rem;
+}
+.contact__text { display: flex; flex-direction: column; line-height: 1.2; padding-right: 6px; }
+.contact__label { font-size: .78rem; font-weight: 400; color: var(--ink-3); letter-spacing: .01em; }
+.contact__mail { font: 800 1.12rem "Baloo 2"; color: var(--ink); text-decoration: none; }
+.contact__mail:hover { color: var(--accent); }
+.contact__copy {
+  cursor: pointer; border: 0; border-radius: 999px; min-height: 40px; padding: 0 18px;
+  font: 800 .85rem "Nunito"; background: var(--ink); color: #fff;
+}
+.contact__copy:hover { background: #1D4373; }
 .copy { font-size: .78rem; color: var(--ink-3); }
 
 @keyframes float { 50% { transform: translateY(-6px); } }
@@ -124,5 +152,9 @@ a.pill--live:hover { background: #1D4373; }
   .pill { margin: 0; width: 116px; min-width: 0; min-height: 34px; padding: 0 10px; font-size: .76rem; flex-shrink: 0; }
   .motto { letter-spacing: .1em; font-size: .7rem; }
   .bubble { left: auto; right: 0; }
-  .contact a { display: block; }
+  .contact { border-radius: 20px; width: 100%; }
+  .contact__mail { font-size: 1rem; }
+  .contact__text { flex: 1; min-width: 0; }
+  .game--empty { min-height: 0; }
+  .game__plus { width: 56px; height: 56px; font-size: 1.6rem; margin: 0; flex-shrink: 0; }
 }

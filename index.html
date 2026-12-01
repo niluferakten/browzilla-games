@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Browzilla Games</title>
-  <meta name="description" content="Browzilla Games is a one-person game studio in Istanbul. Our new game is coming soon to Steam.">
+  <meta name="description" content="Browzilla Games is an indie game studio in Istanbul making small, playful games for iPhone and Steam.">
   <meta name="theme-color" content="#F2F8FE">
 
   <meta property="og:type" content="website">
@@ -29,7 +29,6 @@
     <header class="top">
       <span class="top__name">Browzilla Games</span>
       <div class="top__tools">
-        <button class="tool" type="button" id="soundToggle" aria-pressed="true">Sound on</button>
         <button class="tool" type="button" id="langToggle" aria-label="Türkçe'ye geç">TR</button>
       </div>
     </header>
@@ -46,7 +45,7 @@
       </figure>
 
       <h1 class="headline" data-i18n="headline">We make games.</h1>
-      <p class="lead" data-i18n="lead">Browzilla Games is a one-person studio in Istanbul.</p>
+      <p class="lead" data-i18n="lead">Browzilla Games is an indie game studio in Istanbul.</p>
 
       <section class="games" aria-labelledby="games-title">
         <div class="games__head">
@@ -78,9 +77,16 @@
           <li class="game">
             <img class="game__icon" src="assets/games/no-lowballs.webp" alt="No Lowballs app icon" width="256" height="256" loading="lazy">
             <div class="game__body"><h3 class="game__name">No Lowballs</h3>
-              <p class="game__desc" data-i18n="d4">A raccoon who fixes things.</p>
+              <p class="game__desc" data-i18n="d4">A raccoon repair shop.</p>
               <p class="game__meta" data-i18n="mobile">Mobile game · iOS</p></div>
             <span class="pill"><span class="pill__dot"></span><span data-i18n="soon">Coming soon</span></span>
+          </li>
+          <li class="game game--empty" aria-label="More games on the way">
+            <span class="game__plus" aria-hidden="true">+</span>
+            <div class="game__body">
+              <h3 class="game__name" data-i18n="moreT">More on the way</h3>
+              <p class="game__desc" data-i18n="moreD">Next game in progress.</p>
+            </div>
           </li>
         </ul>
       </section>
@@ -88,7 +94,14 @@
     </main>
 
     <footer class="foot">
-      <p class="contact"><span data-i18n="contact">Press, publishers, playtesters:</span> <a href="mailto:hello@browzillagames.com">hello@browzillagames.com</a></p>
+      <div class="contact">
+        <span class="contact__icon" aria-hidden="true">✉</span>
+        <div class="contact__text">
+          <span class="contact__label" data-i18n="contact">Press, publishers, playtesters</span>
+          <a class="contact__mail" href="mailto:hello@browzillagames.com">hello@browzillagames.com</a>
+        </div>
+        <button class="contact__copy" type="button" id="copyMail" data-i18n="copy">Copy</button>
+      </div>
       <p class="copy">© <span id="year">2026</span> Browzilla Games</p>
     </footer>
   </div>

@@ -5,17 +5,20 @@
   const TR = {
     motto: "Ciddi kaş. Pek ciddi olmayan oyunlar.",
     headline: "Oyun yapıyoruz.",
-    lead: "Browzilla Games, İstanbul'da tek kişilik bir stüdyo.",
+    lead: "Browzilla Games, İstanbul'da bağımsız bir oyun stüdyosu.",
     newsLabel: "Yakında",
     newsTitle: "Yeni oyunumuz Steam'e geliyor.",
     newsText: "Steam sayfası ve istek listesi yakında açılıyor. İlk sen mi duymak istersin?",
     newsBtn: "Bana haber ver",
-    contact: "Basın, yayıncılar, test oyuncuları:",
+    contact: "Basın, yayıncılar, test oyuncuları",
+    copy: "Kopyala",
+    moreT: "Yolda daha fazlası",
+    moreD: "Sıradaki oyun yapım aşamasında.",
     ourGames: "Oyunlarımız",
     d1: "İki su samuru, tek sıcak yuva.",
     d2: "Balık tut, lokantanı işlet.",
     d3: "Tükür, birleştir, reçel yap.",
-    d4: "Her şeyi tamir eden bir rakun.",
+    d4: "Bir rakunun tamir dükkânı.",
     soon: "Yakında",
     view: "App Store'da gör",
     out: "iOS'ta yayında",
@@ -26,7 +29,6 @@
     en: ["Hi!", "Hmm?", "Boop.", "Again?", "Eyebrow check… okay.", "That tickles.", "You'd make a good playtester.", "Wheee!"],
     tr: ["Merhaba!", "Hı?", "Bup.", "Yine mi?", "Kaş kontrolü… tamam.", "Gıdıklanıyorum.", "Sen iyi bir test oyuncusu olurdun.", "Vııı!"]
   };
-  const SOUND_LABEL = { en: ["Sound on", "Sound off"], tr: ["Ses açık", "Ses kapalı"] };
 
   const $ = (id) => document.getElementById(id);
   const store = {
@@ -46,18 +48,11 @@
     document.documentElement.lang = lang;
     $("langToggle").textContent = lang === "tr" ? "EN" : "TR";
     $("langToggle").setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçe'ye geç");
-    renderSound();
   }
   $("langToggle").addEventListener("click", () => { lang = lang === "tr" ? "en" : "tr"; store.set("lang", lang); applyLang(); });
 
   /* ---------- sound ---------- */
-  let soundOn = store.get("sound", "1") === "1";
-  function renderSound() {
-    const b = $("soundToggle");
-    b.textContent = SOUND_LABEL[lang][soundOn ? 0 : 1];
-    b.setAttribute("aria-pressed", String(soundOn));
-  }
-  $("soundToggle").addEventListener("click", () => { soundOn = !soundOn; store.set("sound", soundOn ? "1" : "0"); renderSound(); });
+  const soundOn = true;
 
   let ctx;
   function tone(freq, start, dur, type, vol, slideTo) {
@@ -109,6 +104,14 @@
     bubble.classList.add("show");
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 1400);
+  });
+
+  const copyBtn = $("copyMail");
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("hello@browzillagames.com"); } catch (e) { return; }
+    const old = copyBtn.textContent;
+    copyBtn.textContent = lang === "tr" ? "Kopyalandı ✓" : "Copied ✓";
+    setTimeout(() => { copyBtn.textContent = old; }, 1600);
   });
 
   $("year").textContent = new Date().getFullYear();
