@@ -89,40 +89,38 @@ button { font: inherit; color: inherit; }
 /* 3. lead */
 .lead { margin-top: 1.4vh; max-width: 34em; font-size: var(--fs-lead); color: var(--ink-2); }
 
-/* 4. announcement */
+/* 4. announcement strip */
 .news {
-  margin-top: 3vh; width: min(560px, 100%);
-  padding: 3vh 0 0; position: relative;
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  margin-top: 4vh; display: flex; align-items: center; gap: 28px; text-align: left;
+  background: rgba(43, 23, 71, .09); border-radius: 999px; padding: 12px 12px 12px 30px;
 }
-.news::before {
-  content: ""; position: absolute; top: 0; left: 50%; width: 48px; height: 3px;
-  margin-left: -24px; border-radius: 3px; background: var(--ink); opacity: .35;
-}
+.news__copy { display: flex; flex-direction: column; gap: 2px; }
 .news__label {
-  font: 800 var(--fs-label) "Nunito"; text-transform: uppercase; letter-spacing: .2em; color: var(--ink-3);
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 800 var(--fs-label) "Nunito"; text-transform: uppercase; letter-spacing: .16em; color: var(--ink-2);
 }
-.news__title { font: 800 var(--fs-h2)/1.15 "Baloo 2"; }
-.news__text { color: var(--ink-2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #7C4DFF; box-shadow: 0 0 0 0 rgba(124, 77, 255, .5); animation: pulse 2s infinite; }
+.news__title { font: 700 1.2rem/1.25 "Baloo 2"; }
 .btn {
-  margin-top: 6px; display: inline-block; text-decoration: none;
+  flex-shrink: 0; display: inline-block; text-decoration: none;
   font: 800 1rem "Nunito"; color: var(--surface); background: var(--ink);
-  border-radius: 999px; padding: 10px 24px; transition: transform .12s, background .12s;
+  border-radius: 999px; padding: 12px 26px; transition: transform .12s, background .12s;
 }
 .btn:hover { background: #3E2466; transform: translateY(-1px); }
 
-/* 5. contact */
-.contact { margin-top: 2.2vh; color: var(--ink-2); }
+/* 5. footer: contact + copyright */
+.foot { text-align: center; display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; }
+.contact { font-size: .9rem; color: var(--ink-2); }
 .contact a { color: var(--ink); font-weight: 800; text-underline-offset: 3px; }
-
-.foot { text-align: center; font-size: .82rem; color: var(--ink-3); }
+.copy { font-size: .78rem; color: var(--ink-3); }
 
 @keyframes boing { 0% { transform: scale(1); } 35% { transform: scale(1.08, .92); } 65% { transform: scale(.96, 1.05); } 100% { transform: scale(1); } }
 @keyframes tilt { 30% { transform: rotate(-8deg) translateY(-6px); } 65% { transform: rotate(5deg); } }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(124, 77, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(124, 77, 255, 0); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .logo img, .bubble { transition: none; }
-  .logo.boing img, .logo.tilt img, .logo.spin img { animation: none; }
+  .logo.boing img, .logo.tilt img, .logo.spin img, .dot { animation: none; }
 }
 
 @media (max-width: 600px) {
@@ -130,6 +128,7 @@ button { font: inherit; color: inherit; }
   .main { padding-top: 28px; }
   .logo { width: min(240px, 64vw); }
   .bubble { left: auto; right: 0; top: 0; }
-  .contact a { display: block; }
+  .news { flex-direction: column; text-align: center; border-radius: 22px; padding: 18px 20px; gap: 14px; }
+  .news__copy { align-items: center; }
   .motto { letter-spacing: .12em; font-size: .7rem; }
 }

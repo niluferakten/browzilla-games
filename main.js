@@ -6,8 +6,8 @@
     motto: "Ciddi kaş. Pek ciddi olmayan oyunlar.",
     headline: "Oyun yapıyoruz.",
     lead: "Browzilla Games, İstanbul'da tek kişilik bir stüdyo.",
-    newsLabel: "Sırada",
-    newsTitle: "Yeni oyunumuz yakında Steam'de.",
+    newsLabel: "Yakında",
+    newsTitle: "Yeni oyunumuz Steam'e geliyor.",
     newsText: "Steam sayfası ve istek listesi yakında açılıyor. İlk sen mi duymak istersin?",
     newsBtn: "Bana haber ver",
     contact: "Basın, yayıncılar, test oyuncuları:"
