@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Browzilla Games</title>
   <meta name="description" content="Browzilla Games is a one-person game studio in Istanbul. Our new game is coming soon to Steam.">
-  <meta name="theme-color" content="#D4B6FC">
+  <meta name="theme-color" content="#F6F4FB">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Browzilla Games">
@@ -38,8 +38,9 @@
 
       <figure class="mark">
         <button class="logo" type="button" id="logo" aria-label="Browzilla. Tap me.">
-          <img src="assets/logo.webp" alt="Browzilla, the studio mascot: a round face with one thick eyebrow" width="300" height="300">
+          <img src="assets/mascot.webp" alt="Browzilla, the studio mascot: a round face with one thick eyebrow" width="640" height="589">
         </button>
+        <span class="mark__shadow" aria-hidden="true"></span>
         <p class="bubble" id="bubble" aria-live="polite"></p>
         <figcaption class="motto" data-i18n="motto">Serious eyebrow. Not-so-serious games.</figcaption>
       </figure>
@@ -48,28 +49,39 @@
       <p class="lead" data-i18n="lead">Browzilla Games is a one-person studio in Istanbul.</p>
 
       <section class="games" aria-labelledby="games-title">
-        <h2 class="games__title" id="games-title" data-i18n="ourGames">Our games</h2>
-        <ul class="games__list">
-          <li><a class="game" href="https://apps.apple.com/us/app/my-otter-side-cozy-river-game/id6833670255" target="_blank" rel="noopener">
-            <img src="assets/games/my-otter-side.webp" alt="" width="96" height="96">
-            <span class="game__name">My Otter Side</span>
-            <span class="game__desc" data-i18n="d1">Two otters, one cozy den.</span>
-            <span class="game__status game__status--live">App Store</span></a></li>
-          <li><div class="game">
-            <img src="assets/games/shelltide-diner.webp" alt="" width="96" height="96">
-            <span class="game__name">Shelltide Diner</span>
-            <span class="game__desc" data-i18n="d2">Catch fish, merge dishes, run a diner.</span>
-            <span class="game__status game__status--live">App Store</span></div></li>
-          <li><div class="game">
-            <img src="assets/games/spit-and-jam.webp" alt="" width="96" height="96">
-            <span class="game__name">Spit &amp; Jam</span>
-            <span class="game__desc" data-i18n="d3">Spit, merge and make jam.</span>
-            <span class="game__status" data-i18n="soon">Coming soon</span></div></li>
-          <li><div class="game">
-            <img src="assets/games/no-lowballs.webp" alt="" width="96" height="96">
-            <span class="game__name">No Lowballs</span>
-            <span class="game__desc" data-i18n="d4">A raccoon who fixes things. For a fair price.</span>
-            <span class="game__status" data-i18n="soon">Coming soon</span></div></li>
+        <div class="games__head">
+          <h2 class="games__title" id="games-title" data-i18n="ourGames">Our games</h2>
+          <p class="games__sub" data-i18n="gamesSub">Small games for iPhone, with a bigger one on its way to Steam.</p>
+        </div>
+        <ul class="shelf">
+          <li class="game">
+            <img class="game__icon" src="assets/games/my-otter-side.webp" alt="My Otter Side app icon" width="256" height="256" loading="lazy">
+            <h3 class="game__name">My Otter Side</h3>
+            <p class="game__desc" data-i18n="d1">Two otters, one cozy den.</p>
+            <p class="game__meta" data-i18n="mobile">Mobile game · iOS</p>
+            <a class="pill pill--live" href="https://apps.apple.com/us/app/my-otter-side-cozy-river-game/id6833670255" target="_blank" rel="noopener"><span class="pill__dot"></span><span class="long" data-i18n="view">View on the App Store</span><span class="short">App Store</span></a>
+          </li>
+          <li class="game">
+            <img class="game__icon" src="assets/games/shelltide-diner.webp" alt="Shelltide Diner app icon" width="256" height="256" loading="lazy">
+            <h3 class="game__name">Shelltide Diner</h3>
+            <p class="game__desc" data-i18n="d2">Catch fish, merge dishes, run a diner.</p>
+            <p class="game__meta" data-i18n="mobile">Mobile game · iOS</p>
+            <span class="pill pill--live pill--nolink"><span class="pill__dot"></span><span data-i18n="out">Out now on iOS</span></span>
+          </li>
+          <li class="game">
+            <img class="game__icon" src="assets/games/spit-and-jam.webp" alt="Spit &amp; Jam app icon" width="256" height="256" loading="lazy">
+            <h3 class="game__name">Spit &amp; Jam</h3>
+            <p class="game__desc" data-i18n="d3">Spit, merge and make jam.</p>
+            <p class="game__meta" data-i18n="mobile">Mobile game · iOS</p>
+            <span class="pill"><span class="pill__dot"></span><span data-i18n="soon">Coming soon</span></span>
+          </li>
+          <li class="game">
+            <img class="game__icon" src="assets/games/no-lowballs.webp" alt="No Lowballs app icon" width="256" height="256" loading="lazy">
+            <h3 class="game__name">No Lowballs</h3>
+            <p class="game__desc" data-i18n="d4">A raccoon who fixes things. For a fair price.</p>
+            <p class="game__meta" data-i18n="mobile">Mobile game · iOS</p>
+            <span class="pill"><span class="pill__dot"></span><span data-i18n="soon">Coming soon</span></span>
+          </li>
         </ul>
       </section>
 

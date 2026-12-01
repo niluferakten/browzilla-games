@@ -16,7 +16,11 @@
     d2: "Balık tut, yemekleri birleştir, lokantanı işlet.",
     d3: "Tükür, birleştir, reçel yap.",
     d4: "Her şeyi tamir eden bir rakun. Adil fiyata.",
-    soon: "Yakında"
+    soon: "Yakında",
+    view: "App Store'da gör",
+    out: "iOS'ta yayında",
+    mobile: "Mobil oyun · iOS",
+    gamesSub: "iPhone için küçük oyunlar; daha büyüğü Steam yolunda."
   };
   const LINES = {
     en: ["Hi!", "Hmm?", "Boop.", "Again?", "Eyebrow check… okay.", "That tickles.", "You'd make a good playtester.", "Wheee!"],
