@@ -5,7 +5,7 @@
   const TR = {
     motto: "Ciddi kaş. Pek ciddi olmayan oyunlar.",
     headline: "Oyun yapıyoruz.",
-    lead: "Browzilla Games, İstanbul'da oyun ve UX tasarımcısı Nilüfer Akten'in yürüttüğü tek kişilik bir stüdyo.",
+    lead: "Browzilla Games, İstanbul'da tek kişilik bir stüdyo.",
     newsLabel: "Sırada",
     newsTitle: "Yeni oyunumuz yakında Steam'de.",
     newsText: "Steam sayfası ve istek listesi yakında açılıyor. İlk sen mi duymak istersin?",
