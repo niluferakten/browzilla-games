@@ -1,13 +1,13 @@
 /* Browzilla Games */
 :root {
-  --page: #F6F4FB;
-  --ink: #221B3A;
-  --ink-2: #4E4669;
-  --ink-3: #847C9C;
-  --sky: #CFEAFF;
-  --lilac: #E6DAFF;
-  --accent: #6C47FF;
-  --line: rgba(34, 27, 58, .06);
+  --page: #F2F8FE;
+  --ink: #102A4C;
+  --ink-2: #3E5878;
+  --ink-3: #7A90AB;
+  --sky: #CDEBFF;
+  --sky-2: #DDE8FF;
+  --accent: #1593E8;
+  --line: rgba(16, 42, 76, .055);
 
   --fs-display: clamp(2.8rem, min(7.5vw, 9vh), 5.4rem);
   --fs-label: .78rem;
@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; }
 .top { display: flex; justify-content: space-between; align-items: center; }
 .top__name { font: 800 1.05rem "Baloo 2"; }
 .top__tools { display: flex; gap: 8px; }
-.tool { cursor: pointer; font-weight: 700; font-size: .82rem; background: #fff; border: 1px solid rgba(34,27,58,.14); border-radius: 999px; padding: 5px 14px; }
+.tool { cursor: pointer; font-weight: 700; font-size: .82rem; background: #fff; border: 1px solid rgba(16,42,76,.14); border-radius: 999px; padding: 5px 14px; }
 .tool:hover { border-color: var(--ink); }
 .tool[aria-pressed="false"] { color: var(--ink-3); }
 
@@ -42,11 +42,11 @@ button { font: inherit; color: inherit; }
 .logo.boing img { animation: boing .45s cubic-bezier(.3,1.6,.5,1); }
 .logo.tilt img { animation: tilt .6s ease; }
 .logo.spin img { animation: spin .8s cubic-bezier(.4,1.4,.5,1); }
-.mark__shadow { width: 46%; height: 14px; margin-top: 6px; border-radius: 50%; background: rgba(34,27,58,.12); filter: blur(2px); animation: shadow 4s ease-in-out infinite; }
+.mark__shadow { width: 46%; height: 14px; margin-top: 6px; border-radius: 50%; background: rgba(16,42,76,.12); filter: blur(2px); animation: shadow 4s ease-in-out infinite; }
 .bubble {
   position: absolute; top: 0; left: calc(50% + clamp(60px, 9vh, 100px)); white-space: nowrap; z-index: 2;
   font: 700 .95rem/1.3 "Baloo 2"; background: #fff; border-radius: 14px 14px 14px 4px; padding: 6px 12px;
-  box-shadow: 0 6px 18px rgba(34,27,58,.12);
+  box-shadow: 0 6px 18px rgba(16,42,76,.12);
   opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .18s, transform .18s; pointer-events: none;
 }
 .bubble.show { opacity: 1; transform: none; }
@@ -61,7 +61,7 @@ button { font: inherit; color: inherit; }
   background:
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 28px 28px,
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(120deg, var(--sky) 0%, #DDE3FF 50%, var(--lilac) 100%);
+    linear-gradient(120deg, var(--sky) 0%, #D7EEFF 45%, var(--sky-2) 100%);
 }
 .games__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .games__title { font: 800 1.6rem/1 "Baloo 2"; }
@@ -70,28 +70,27 @@ button { font: inherit; color: inherit; }
 /* grid: adding a game just adds a card */
 .shelf { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
 .game {
-  display: flex; flex-direction: column; align-items: center; text-align: center;
+  min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
   background: rgba(255,255,255,.72); border-radius: 22px; padding: 18px 16px 18px;
-  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 8px 24px rgba(34,27,58,.06);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 8px 24px rgba(16,42,76,.06);
   transition: transform .18s, box-shadow .18s;
 }
-.game:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(34,27,58,.12); }
+.game:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(16,42,76,.12); }
 .game__icon { width: clamp(72px, 11vh, 104px); aspect-ratio: 1; height: auto; border-radius: 23%; box-shadow: 0 8px 18px rgba(20, 90, 160, .22); margin-bottom: 12px; }
 .game__name { font: 800 1.2rem/1.2 "Baloo 2"; }
-.game__desc { margin-top: 2px; font-size: .9rem; line-height: 1.4; color: var(--ink-2); }
+.game__body { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 100%; }
+.game__desc { margin-top: 2px; font-size: .9rem; line-height: 1.4; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .game__meta { margin: 6px 0 14px; font-size: .8rem; color: var(--ink-3); }
 
 .pill {
   margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 40px; padding: 0 18px; border-radius: 999px; text-decoration: none; white-space: nowrap;
-  font: 800 .88rem "Nunito"; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(34,27,58,.12);
+  min-height: 40px; min-width: 148px; padding: 0 18px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  font: 800 .88rem "Nunito"; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(16,42,76,.12);
 }
-.pill .short { display: none; }
 .pill__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .pill--live { background: var(--ink); color: #fff; box-shadow: none; }
-.pill--live .pill .short { display: none; }
-.pill__dot { background: #8FE3FF; }
-a.pill--live:hover { background: #3A2F5E; }
+.pill--live .pill__dot { background: #8FE3FF; }
+a.pill--live:hover { background: #1D4373; }
 
 /* footer */
 .foot { margin-top: 2.4vh; text-align: center; display: flex; flex-direction: column; gap: 2px; }
@@ -111,11 +110,18 @@ a.pill--live:hover { background: #3A2F5E; }
 @media (max-width: 600px) {
   .page { padding: 14px 16px; }
   .games { padding: 20px 14px 18px; border-radius: 22px; }
-  .shelf { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .game { padding: 14px 10px; }
-  .pill { padding: 0 12px; font-size: .8rem; }
-  .pill .long { display: none; }
-  .pill .short { display: inline; }
+  .games__head { margin-bottom: 12px; }
+  .games__title { font-size: 1.35rem; }
+  .games__sub { font-size: .88rem; }
+  .shelf { grid-template-columns: 1fr; gap: 8px; }
+  .game { flex-direction: row; text-align: left; gap: 12px; padding: 10px 12px; border-radius: 18px; }
+  .game__icon { width: 56px; margin: 0; border-radius: 13px; flex-shrink: 0; }
+  .game__body { align-items: flex-start; flex: 1; }
+  .game__name { font-size: 1.05rem; }
+  .game__desc { font-size: .84rem; margin: 0; white-space: normal; line-height: 1.3; }
+  .games__sub { display: none; }
+  .game__meta { display: none; }
+  .pill { margin: 0; width: 116px; min-width: 0; min-height: 34px; padding: 0 10px; font-size: .76rem; flex-shrink: 0; }
   .motto { letter-spacing: .1em; font-size: .7rem; }
   .bubble { left: auto; right: 0; }
   .contact a { display: block; }
