@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Browzilla Games</title>
-  <meta name="description" content="Browzilla Games is a one-person game studio in Istanbul, run by game and UX designer Nilüfer Akten.">
+  <meta name="description" content="Browzilla Games is a one-person game studio in Istanbul. Our new game is coming soon to Steam.">
   <meta name="theme-color" content="#D4B6FC">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Browzilla Games">
-  <meta property="og:title" content="Browzilla Games">
-  <meta property="og:description" content="A one-person game studio in Istanbul.">
+  <meta property="og:title" content="Browzilla Games: we make games">
+  <meta property="og:description" content="Serious eyebrow. Not-so-serious games. Our new game is coming soon to Steam.">
   <meta property="og:url" content="https://browzillagames.com/">
   <meta property="og:image" content="https://browzillagames.com/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -34,45 +34,34 @@
       </div>
     </header>
 
-    <main class="grid">
+    <main class="main">
 
-      <div class="stage">
-        <button class="logo" type="button" id="logo" aria-describedby="logoHint">
-          <img src="assets/logo.webp" alt="Browzilla, the studio mascot: a round face with brown hair and one thick eyebrow" width="460" height="460">
+      <figure class="mark">
+        <button class="logo" type="button" id="logo" aria-label="Browzilla. Tap me.">
+          <img src="assets/logo.webp" alt="Browzilla, the studio mascot: a round face with one thick eyebrow" width="300" height="300">
         </button>
         <p class="bubble" id="bubble" aria-live="polite"></p>
-        <p class="hint" id="logoHint" data-i18n="hint">Tap Browzilla</p>
-      </div>
+        <figcaption class="motto" data-i18n="motto">Serious eyebrow. Not-so-serious games.</figcaption>
+      </figure>
 
-      <div class="info">
-        <p class="kicker" data-i18n="title">A one-person game studio in Istanbul</p>
-        <h1 data-i18n="motto">Serious eyebrow.<br>Not-so-serious games.</h1>
-        <p class="lead" data-i18n="intro">I'm Nilüfer. I've spent 7+ years in UX, a good part of it on games: running playtests and fixing the parts where players get stuck. Browzilla is where I make my own games. I design them; AI helps me with the code and the 3D.</p>
+      <h1 class="headline" data-i18n="headline">We make games.</h1>
+      <p class="lead" data-i18n="lead">Browzilla Games is a one-person studio in Istanbul, run by game and UX designer Nilüfer Akten.</p>
 
-        <h2 data-i18n="games">Games</h2>
-        <ul class="games">
-          <li>
-            <span class="games__name">Project Mossling</span>
-            <span class="games__desc" data-i18n="g1">A forest spirit tends a garden that keeps growing.</span>
-            <span class="games__status games__status--on" data-i18n="dev">In development</span>
-          </li>
-          <li>
-            <span class="games__name">Night Bakery</span>
-            <span class="games__desc" data-i18n="g2">A bakery whose customers only come after midnight.</span>
-            <span class="games__status" data-i18n="proto">Prototype</span>
-          </li>
-        </ul>
-        <p class="fine" data-i18n="working">Working titles, coming to Steam.</p>
+      <section class="news" aria-labelledby="news-title">
+        <span class="news__label" data-i18n="newsLabel">Next up</span>
+        <h2 class="news__title" id="news-title" data-i18n="newsTitle">Our new game is coming soon to Steam.</h2>
+        <p class="news__text" data-i18n="newsText">The Steam page and wishlist open soon. Want to hear first?</p>
+        <a class="btn" href="mailto:hello@browzillagames.com?subject=Tell%20me%20when%20it's%20on%20Steam" data-i18n="newsBtn">Notify me</a>
+      </section>
 
-        <div class="contact">
-          <span class="contact__label" data-i18n="contact">Get in touch</span>
-          <a class="mail" href="mailto:hello@browzillagames.com">hello@browzillagames.com</a>
-        </div>
-      </div>
+      <p class="contact">
+        <span data-i18n="contact">Press, publishers, playtesters:</span>
+        <a href="mailto:hello@browzillagames.com">hello@browzillagames.com</a>
+      </p>
 
     </main>
 
-    <footer class="foot">© <span id="year">2026</span> Browzilla Games</footer>
+    <footer class="foot">© <span id="year">2026</span> Browzilla Games · Istanbul</footer>
   </div>
 
   <script src="main.js"></script>

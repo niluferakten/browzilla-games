@@ -3,17 +3,14 @@
   "use strict";
 
   const TR = {
-    hint: "Browzilla'ya dokun",
-    title: "İstanbul'da tek kişilik bir oyun stüdyosu",
-    motto: "Ciddi kaş.<br>Pek ciddi olmayan oyunlar.",
-    intro: "Ben Nilüfer. 7 yılı aşkın süredir UX'te çalışıyorum, bunun önemli bir kısmı oyunlarda geçti: oyun testleri yapıp oyuncuların takıldığı yerleri düzelttim. Browzilla, kendi oyunlarımı yaptığım yer. Tasarımı ben yapıyorum; kod ve 3D'de AI'dan destek alıyorum.",
-    games: "Oyunlar",
-    g1: "Bir orman ruhu, sürekli büyüyen bir bahçeye bakıyor.",
-    g2: "Müşterileri sadece gece yarısından sonra gelen bir fırın.",
-    dev: "Geliştiriliyor",
-    proto: "Prototip",
-    working: "İsimler geçici. Steam'e geliyor.",
-    contact: "İletişim"
+    motto: "Ciddi kaş. Pek ciddi olmayan oyunlar.",
+    headline: "Oyun yapıyoruz.",
+    lead: "Browzilla Games, İstanbul'da oyun ve UX tasarımcısı Nilüfer Akten'in yürüttüğü tek kişilik bir stüdyo.",
+    newsLabel: "Sırada",
+    newsTitle: "Yeni oyunumuz yakında Steam'de.",
+    newsText: "Steam sayfası ve istek listesi yakında açılıyor. İlk sen mi duymak istersin?",
+    newsBtn: "Bana haber ver",
+    contact: "Basın, yayıncılar, test oyuncuları:"
   };
   const LINES = {
     en: ["Hi!", "Hmm?", "Boop.", "Again?", "Eyebrow check… okay.", "That tickles.", "You'd make a good playtester.", "Wheee!"],
