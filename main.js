@@ -10,7 +10,13 @@
     newsTitle: "Yeni oyunumuz Steam'e geliyor.",
     newsText: "Steam sayfası ve istek listesi yakında açılıyor. İlk sen mi duymak istersin?",
     newsBtn: "Bana haber ver",
-    contact: "Basın, yayıncılar, test oyuncuları:"
+    contact: "Basın, yayıncılar, test oyuncuları:",
+    ourGames: "Oyunlarımız",
+    d1: "İki su samuru, tek sıcak yuva.",
+    d2: "Balık tut, yemekleri birleştir, lokantanı işlet.",
+    d3: "Tükür, birleştir, reçel yap.",
+    d4: "Her şeyi tamir eden bir rakun. Adil fiyata.",
+    soon: "Yakında"
   };
   const LINES = {
     en: ["Hi!", "Hmm?", "Boop.", "Again?", "Eyebrow check… okay.", "That tickles.", "You'd make a good playtester.", "Wheee!"],
