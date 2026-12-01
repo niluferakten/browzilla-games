@@ -1,12 +1,12 @@
 /* Browzilla Games. Colors come from the logo. */
 :root {
   --lavender: #D4B6FC;
-  --lavender-2: #E6D6FE;
+  --lavender-2: #E3CFFE;
   --cream: #FFF8EE;
   --peach: #FFBB66;
   --ink: #5A260B;
   --ink-2: #7E5035;
-  --line: 3px solid var(--ink);
+  --rule: rgba(90, 38, 11, .22);
 }
 
 * { box-sizing: border-box; }
@@ -18,85 +18,106 @@ body {
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-h1, h2, h3 { margin: 0; font-family: "Baloo 2", "Nunito", sans-serif; line-height: 1.1; }
+h1, h2 { margin: 0; font-family: "Baloo 2", "Nunito", sans-serif; line-height: 1.08; }
 p { margin: 0; }
-:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
 
 .page {
-  min-height: 100vh; max-width: 1120px; margin: 0 auto; padding: 16px 24px;
-  display: flex; flex-direction: column; gap: 20px;
+  min-height: 100vh; max-width: 1180px; margin: 0 auto; padding: 16px 28px;
+  display: flex; flex-direction: column;
 }
 
 /* top bar */
 .top { display: flex; justify-content: space-between; align-items: center; }
-.top__name { font: 800 1.15rem "Baloo 2"; letter-spacing: .01em; }
-.lang {
-  font: 800 .85rem "Nunito"; color: var(--ink); cursor: pointer;
+.top__name { font: 800 1.15rem "Baloo 2"; }
+.top__tools { display: flex; gap: 8px; }
+.tool {
+  cursor: pointer; font-weight: 800; font-size: .85rem;
   background: transparent; border: 2px solid var(--ink); border-radius: 8px; padding: 3px 10px;
 }
-.lang:hover { background: var(--cream); }
+.tool:hover { background: var(--lavender-2); }
+.tool[aria-pressed="false"] { opacity: .6; }
 
 /* layout */
 .grid {
-  flex: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center;
+  flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+  padding: 12px 0;
 }
 
-/* left: studio */
-.studio { display: flex; flex-direction: column; gap: 18px; max-width: 500px; }
-.logo { padding: 0; border: 0; background: none; cursor: pointer; width: 150px; }
-.logo img { width: 100%; height: auto; border-radius: 50%; border: 4px solid var(--ink); }
-.logo.raise img { animation: raise .5s ease; }
-.studio h1 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; }
-.studio p { font-size: 1.08rem; }
-.note {
-  font-size: .98rem !important; color: var(--ink-2);
-  border-left: 4px solid var(--peach); padding-left: 14px;
+/* big interactive logo */
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+.logo {
+  position: relative; width: min(460px, 100%); padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 50%; -webkit-tap-highlight-color: transparent;
 }
+.logo img {
+  width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%;
+  border: 5px solid var(--ink); box-shadow: 0 14px 0 rgba(90, 38, 11, .2);
+  transition: transform .15s ease;
+}
+.logo:hover img { transform: scale(1.02) rotate(-1.5deg); }
+.logo:active img { transform: scale(.96); }
+.logo.boing img { animation: boing .45s cubic-bezier(.3, 1.6, .5, 1); }
+.logo.tilt img { animation: tilt .6s ease; }
+.logo.spin img { animation: spin .8s cubic-bezier(.4, 1.4, .5, 1); }
 
-/* right: panels */
-.side { display: flex; flex-direction: column; gap: 18px; }
-.panel {
-  background: var(--cream); border: var(--line); border-radius: 18px;
-  padding: 20px 22px; box-shadow: 6px 6px 0 var(--ink);
+.bubble {
+  position: absolute; top: 6%; right: 2%; max-width: 220px;
+  font: 800 1.05rem/1.3 "Baloo 2"; background: var(--cream); border: 3px solid var(--ink);
+  border-radius: 16px 16px 4px 16px; padding: 8px 14px;
+  opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .18s, transform .18s; pointer-events: none;
 }
-.panel h2 {
-  font-size: .85rem; font-family: "Nunito"; font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
-  color: var(--ink-2); margin-bottom: 10px;
-}
+.bubble.show { opacity: 1; transform: none; }
+.hint { margin-top: 22px; font-weight: 800; font-size: .9rem; color: var(--ink-2); }
 
+/* info column */
+.info { max-width: 520px; }
+.kicker { font-weight: 800; font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-2); margin-bottom: 8px; }
+.info h1 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); font-weight: 800; margin-bottom: 16px; }
+.lead { font-size: 1.08rem; margin-bottom: 24px; }
+
+.info h2 {
+  font: 800 .8rem "Nunito"; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-2);
+  padding-bottom: 8px; border-bottom: 2px solid var(--ink);
+}
 .games { list-style: none; margin: 0; padding: 0; }
-.games li { padding: 12px 0; border-top: 2px solid rgba(90, 38, 11, .15); }
-.games li:first-child { border-top: 0; padding-top: 2px; }
-.games__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.games h3 { font-size: 1.35rem; font-weight: 800; }
-.games p { margin: 2px 0 4px; color: var(--ink-2); }
-.games__more h3 { color: var(--ink-2); font-weight: 600; }
-.meta { font-size: .85rem; font-weight: 700; }
-.tag {
-  flex-shrink: 0; font-size: .75rem; font-weight: 800; white-space: nowrap;
+.games li {
+  display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid var(--rule);
+}
+.games__name { font: 800 1.3rem "Baloo 2"; }
+.games__desc { grid-column: 1; grid-row: 2; color: var(--ink-2); }
+.games__status {
+  grid-column: 2; grid-row: 1; font-size: .78rem; font-weight: 800; white-space: nowrap;
   border: 2px solid var(--ink); border-radius: 999px; padding: 0 9px;
 }
-.tag--on { background: var(--peach); }
-.fine { font-size: .82rem; color: var(--ink-2); margin-top: 4px; }
+.games__status--on { background: var(--peach); }
+.fine { font-size: .85rem; color: var(--ink-2); margin-top: 8px; }
 
-.panel--contact p { color: var(--ink-2); }
+.contact { margin-top: 24px; display: flex; flex-direction: column; gap: 2px; }
+.contact__label { font: 800 .8rem "Nunito"; text-transform: uppercase; letter-spacing: .14em; color: var(--ink-2); }
 .mail {
-  display: inline-block; margin: 6px 0 10px; font: 800 clamp(1.1rem, 2.4vw, 1.35rem) "Baloo 2";
-  text-decoration: none; border-bottom: 3px solid var(--peach); overflow-wrap: anywhere;
+  align-self: flex-start; font: 800 clamp(1.3rem, 2.6vw, 1.7rem) "Baloo 2";
+  text-decoration: none; border-bottom: 4px solid var(--peach); overflow-wrap: anywhere;
 }
-.mail:hover { background: var(--lavender-2); }
-.links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; }
-.links a { text-underline-offset: 3px; }
+.mail:hover { border-bottom-color: var(--ink); }
 
 .foot { font-size: .85rem; color: var(--ink-2); }
 
-@keyframes raise { 30% { transform: translateY(-8px) rotate(-6deg); } 60% { transform: translateY(0) rotate(3deg); } }
-@media (prefers-reduced-motion: reduce) { .logo.raise img { animation: none; } }
+@keyframes boing { 0% { transform: scale(1); } 35% { transform: scale(1.08, .92); } 65% { transform: scale(.96, 1.05); } 100% { transform: scale(1); } }
+@keyframes tilt { 30% { transform: rotate(-8deg) translateY(-6px); } 65% { transform: rotate(5deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo img, .bubble { transition: none; }
+  .logo.boing img, .logo.tilt img, .logo.spin img { animation: none; }
+}
 
 /* mobile */
 @media (max-width: 860px) {
-  .grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
-  .studio { max-width: none; }
-  .logo { width: 120px; }
+  .grid { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
+  .logo { width: min(320px, 80vw); }
+  .bubble { right: 0; top: 0; font-size: .95rem; }
+  .info { max-width: none; }
   .page { padding: 16px; }
 }

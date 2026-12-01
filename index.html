@@ -28,50 +28,46 @@
 
     <header class="top">
       <span class="top__name">Browzilla Games</span>
-      <button class="lang" type="button" id="langToggle" aria-label="Türkçe'ye geç">TR</button>
+      <div class="top__tools">
+        <button class="tool" type="button" id="soundToggle" aria-pressed="true">Sound on</button>
+        <button class="tool" type="button" id="langToggle" aria-label="Türkçe'ye geç">TR</button>
+      </div>
     </header>
 
     <main class="grid">
 
-      <section class="studio" aria-labelledby="studio-title">
-        <button class="logo" type="button" id="logo" aria-label="Browzilla">
-          <img src="assets/logo.webp" alt="Browzilla logo: a round face with brown hair and one thick eyebrow" width="200" height="200">
+      <div class="stage">
+        <button class="logo" type="button" id="logo" aria-describedby="logoHint">
+          <img src="assets/logo.webp" alt="Browzilla, the studio mascot: a round face with brown hair and one thick eyebrow" width="460" height="460">
         </button>
-        <h1 id="studio-title" data-i18n="title">A one-person game studio in Istanbul.</h1>
-        <p data-i18n="intro">I'm Nilüfer. I've spent 7+ years in UX, a good part of it on games: running playtests and fixing the parts where players get stuck. Browzilla is where I make my own games. I design them; AI helps me with the code and the 3D.</p>
-        <p class="note" data-i18n="brow">About the name: Browzilla is the studio's mascot. If something in a game is confusing or dull, the eyebrow goes up, and that part gets redone.</p>
-      </section>
+        <p class="bubble" id="bubble" aria-live="polite"></p>
+        <p class="hint" id="logoHint" data-i18n="hint">Tap Browzilla</p>
+      </div>
 
-      <div class="side">
-        <section class="panel" aria-labelledby="games-title">
-          <h2 id="games-title" data-i18n="games">Games</h2>
-          <ul class="games">
-            <li>
-              <div class="games__row"><h3>Project Mossling</h3><span class="tag tag--on" data-i18n="dev">In development</span></div>
-              <p data-i18n="g1">A forest spirit looks after a garden that keeps growing, and the neighbors keep asking for favors.</p>
-              <span class="meta">PC · Steam</span>
-            </li>
-            <li>
-              <div class="games__row"><h3>Night Bakery</h3><span class="tag" data-i18n="proto">Prototype</span></div>
-              <p data-i18n="g2">You run a bakery whose customers only show up after midnight.</p>
-              <span class="meta">PC · Steam</span>
-            </li>
-            <li class="games__more">
-              <div class="games__row"><h3 data-i18n="g3t">Third game</h3><span class="tag" data-i18n="soon">Not announced</span></div>
-            </li>
-          </ul>
-          <p class="fine" data-i18n="working">Working titles. Details will change.</p>
-        </section>
+      <div class="info">
+        <p class="kicker" data-i18n="title">A one-person game studio in Istanbul</p>
+        <h1 data-i18n="motto">Serious eyebrow.<br>Not-so-serious games.</h1>
+        <p class="lead" data-i18n="intro">I'm Nilüfer. I've spent 7+ years in UX, a good part of it on games: running playtests and fixing the parts where players get stuck. Browzilla is where I make my own games. I design them; AI helps me with the code and the 3D.</p>
 
-        <section class="panel panel--contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" data-i18n="contact">Contact</h2>
-          <p data-i18n="contactp">Press, publishers, playtesters, other devs:</p>
+        <h2 data-i18n="games">Games</h2>
+        <ul class="games">
+          <li>
+            <span class="games__name">Project Mossling</span>
+            <span class="games__desc" data-i18n="g1">A forest spirit tends a garden that keeps growing.</span>
+            <span class="games__status games__status--on" data-i18n="dev">In development</span>
+          </li>
+          <li>
+            <span class="games__name">Night Bakery</span>
+            <span class="games__desc" data-i18n="g2">A bakery whose customers only come after midnight.</span>
+            <span class="games__status" data-i18n="proto">Prototype</span>
+          </li>
+        </ul>
+        <p class="fine" data-i18n="working">Working titles, coming to Steam.</p>
+
+        <div class="contact">
+          <span class="contact__label" data-i18n="contact">Get in touch</span>
           <a class="mail" href="mailto:hello@browzillagames.com">hello@browzillagames.com</a>
-          <ul class="links">
-            <li><a href="https://www.linkedin.com/company/browzilla-games" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://www.linkedin.com/in/niluferakten" target="_blank" rel="noopener">Nilüfer Akten</a></li>
-          </ul>
-        </section>
+        </div>
       </div>
 
     </main>

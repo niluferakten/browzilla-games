@@ -1,48 +1,109 @@
-// Browzilla Games: EN/TR switch. English lives in index.html.
+// Browzilla Games: interactive logo with sound + EN/TR switch.
 (function () {
   "use strict";
+
   const TR = {
-    title: "İstanbul'da tek kişilik bir oyun stüdyosu.",
+    hint: "Browzilla'ya dokun",
+    title: "İstanbul'da tek kişilik bir oyun stüdyosu",
+    motto: "Ciddi kaş.<br>Pek ciddi olmayan oyunlar.",
     intro: "Ben Nilüfer. 7 yılı aşkın süredir UX'te çalışıyorum, bunun önemli bir kısmı oyunlarda geçti: oyun testleri yapıp oyuncuların takıldığı yerleri düzelttim. Browzilla, kendi oyunlarımı yaptığım yer. Tasarımı ben yapıyorum; kod ve 3D'de AI'dan destek alıyorum.",
-    brow: "İsim nereden geliyor: Browzilla stüdyonun maskotu. Bir oyunda kafa karıştıran ya da sıkıcı bir şey varsa kaşı kalkar, o kısım baştan yapılır.",
     games: "Oyunlar",
+    g1: "Bir orman ruhu, sürekli büyüyen bir bahçeye bakıyor.",
+    g2: "Müşterileri sadece gece yarısından sonra gelen bir fırın.",
     dev: "Geliştiriliyor",
     proto: "Prototip",
-    g1: "Bir orman ruhu, sürekli büyüyen bir bahçeye bakıyor; komşular da durmadan iyilik istiyor.",
-    g2: "Müşterileri sadece gece yarısından sonra gelen bir fırını işletiyorsun.",
-    g3t: "Üçüncü oyun",
-    soon: "Henüz duyurulmadı",
-    working: "İsimler geçici. Detaylar değişecek.",
-    contact: "İletişim",
-    contactp: "Basın, yayıncılar, test oyuncuları, diğer geliştiriciler:"
+    working: "İsimler geçici. Steam'e geliyor.",
+    contact: "İletişim"
+  };
+  const LINES = {
+    en: ["Hi!", "Hmm?", "Boop.", "Again?", "Eyebrow check… okay.", "That tickles.", "You'd make a good playtester.", "Wheee!"],
+    tr: ["Merhaba!", "Hı?", "Bup.", "Yine mi?", "Kaş kontrolü… tamam.", "Gıdıklanıyorum.", "Sen iyi bir test oyuncusu olurdun.", "Vııı!"]
+  };
+  const SOUND_LABEL = { en: ["Sound on", "Sound off"], tr: ["Ses açık", "Ses kapalı"] };
+
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("bz-" + k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("bz-" + k, v); } catch (e) {} }
   };
 
+  /* ---------- language ---------- */
   const nodes = document.querySelectorAll("[data-i18n]");
   const EN = {};
-  nodes.forEach((el) => { EN[el.dataset.i18n] = el.textContent; });
-  const btn = document.getElementById("langToggle");
+  nodes.forEach((el) => { EN[el.dataset.i18n] = el.innerHTML; });
+  let lang = store.get("lang", (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en");
 
-  function apply(lang) {
+  function applyLang() {
     const dict = lang === "tr" ? TR : EN;
-    nodes.forEach((el) => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
+    nodes.forEach((el) => { const v = dict[el.dataset.i18n]; if (v) el.innerHTML = v; });
     document.documentElement.lang = lang;
-    btn.textContent = lang === "tr" ? "EN" : "TR";
-    btn.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçe'ye geç");
-    try { localStorage.setItem("bz-lang", lang); } catch (e) {}
+    $("langToggle").textContent = lang === "tr" ? "EN" : "TR";
+    $("langToggle").setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçe'ye geç");
+    renderSound();
+  }
+  $("langToggle").addEventListener("click", () => { lang = lang === "tr" ? "en" : "tr"; store.set("lang", lang); applyLang(); });
+
+  /* ---------- sound ---------- */
+  let soundOn = store.get("sound", "1") === "1";
+  function renderSound() {
+    const b = $("soundToggle");
+    b.textContent = SOUND_LABEL[lang][soundOn ? 0 : 1];
+    b.setAttribute("aria-pressed", String(soundOn));
+  }
+  $("soundToggle").addEventListener("click", () => { soundOn = !soundOn; store.set("sound", soundOn ? "1" : "0"); renderSound(); });
+
+  let ctx;
+  function tone(freq, start, dur, type, vol, slideTo) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, start);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, start + dur);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol, start + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(start); o.stop(start + dur + 0.02);
+  }
+  // A short "boop": a soft sine that bends up. Pitch rises a little with each quick tap.
+  function boop(step) {
+    if (!soundOn) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      const t = ctx.currentTime, base = 260 * Math.pow(1.06, step % 12);
+      tone(base, t, 0.16, "sine", 0.22, base * 1.9);
+      tone(base * 2, t, 0.08, "triangle", 0.05);
+    } catch (e) {}
+  }
+  function jingle() {
+    if (!soundOn) return;
+    try {
+      const t = ctx.currentTime;
+      [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.08, 0.14, "triangle", 0.12));
+    } catch (e) {}
   }
 
-  let lang = "en";
-  try {
-    lang = localStorage.getItem("bz-lang") ||
-      ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en");
-  } catch (e) {}
-  if (lang === "tr") apply("tr");
-  btn.addEventListener("click", () => apply(document.documentElement.lang === "tr" ? "en" : "tr"));
-
-  const logo = document.getElementById("logo");
+  /* ---------- logo ---------- */
+  const logo = $("logo"), bubble = $("bubble");
+  let taps = 0, lastTap = 0, combo = 0, bubbleTimer;
   logo.addEventListener("click", () => {
-    logo.classList.remove("raise"); void logo.offsetWidth; logo.classList.add("raise");
+    const now = Date.now();
+    combo = now - lastTap < 600 ? combo + 1 : 0;
+    lastTap = now;
+    taps++;
+
+    const big = combo > 0 && combo % 8 === 0;
+    const anim = big ? "spin" : taps % 4 === 0 ? "tilt" : "boing";
+    logo.classList.remove("boing", "tilt", "spin"); void logo.offsetWidth; logo.classList.add(anim);
+    big ? jingle() : boop(combo);
+
+    const lines = LINES[lang];
+    bubble.textContent = big ? (lang === "tr" ? "Kombo!" : "Combo!") : lines[(taps - 1) % lines.length];
+    bubble.classList.add("show");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 1400);
   });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  $("year").textContent = new Date().getFullYear();
+  applyLang();
 })();
